@@ -1,106 +1,86 @@
 # Raízes do Nordeste
 
-Projeto de Desenvolvimento Front-end do curso de Análise e Desenvolvimento de Sistemas.
-Tamires Alves dos Santos, RU 4944667, polo Mogi Guaçu.
+Aplicação web desenvolvida para a disciplina Projeto de Desenvolvimento Front-end, do curso de Análise e Desenvolvimento de Sistemas.
 
-O caso é fictício: uma rede de lanchonetes nordestinas que vende por aplicativo, totem, balcão e retirada rápida. Eu fiquei com o front-end e montei um protótipo que mostra o caminho do cliente, da escolha da unidade até a retirada do pedido.
+O estudo de caso apresenta uma rede de lanchonetes nordestinas que precisa integrar seus canais de atendimento, considerando a disponibilidade dos produtos por unidade, a gestão de pedidos e a fidelização dos clientes.
 
-## Links
+Meu foco foi desenvolver a jornada de compra e sua relação com a operação da loja, desde a consulta ao cardápio até a retirada do pedido.
 
-- Repositório: _[colocar o link do GitHub]_
-- Site publicado: _[colocar o link do GitHub Pages]_
+**Aplicação:** https://comotti.github.io/raizes-do-nordeste/
 
-## O que o projeto faz
+## Funcionalidades
 
-- Três unidades, cada uma com seu cardápio. Caruaru, por exemplo, não vende cuscuz com carne de sol, e a canjica aparece como fora de temporada.
-- Busca por nome e filtro por categoria.
-- Carrinho com cupom (SABOR10) ou resgate de pontos, sempre um benefício por pedido.
-- Pagamento simulado por Pix ou cartão. Dá para escolher se ele vai ser aprovado, recusado ou falhar, para ver como a tela reage.
-- Acompanhamento do pedido em quatro etapas.
-- Cadastro e entrada com e-mail fictício, pontos de fidelidade e preferências de privacidade.
-- Uma área de operação (cozinha, atendente e gerente) só para demonstrar o fluxo.
-- Três canais: App, Web e Totem. O totem não guarda nada e tem o botão "Encerrar atendimento".
+- Consulta de cardápio e disponibilidade por unidade.
+- Busca de produtos e filtros por categoria.
+- Gerenciamento do carrinho.
+- Compra como visitante ou cliente cadastrado.
+- Aplicação de cupons e resgate de pontos.
+- Pagamento simulado por Pix ou cartão.
+- Acompanhamento das etapas do pedido.
+- Fidelização e campanhas promocionais.
+- Gerenciamento das preferências de privacidade.
+- Atendimento nos canais App, Web e Totem.
 
-## Por que HTML, CSS e JavaScript puros
+Na finalização da compra, é possível simular aprovação, recusa ou falha técnica do pagamento.
 
-O escopo cabe em poucas telas, o roteiro aceita e assim não precisa instalar nada: basta abrir o `index.html`. A separação dos scripts permite localizar as regras e as telas sem precisar mexer no restante da aplicação. Em um projeto maior, React seria uma alternativa.
+Na área **Operação (demo)**, a cozinha atualiza as etapas de preparo, o atendente confirma a retirada e o gerente acompanha os pedidos da unidade.
 
-## Como o código está dividido
+O cupom `SABOR10` concede 10% de desconto em pedidos a partir de R$ 20,00, limitado a R$ 12,00. O cliente também pode resgatar 100 pontos por R$ 5,00 de desconto.
 
-```text
-index.html              estrutura da página e carregamento dos scripts
-css/tema.css            cores do tema claro
-css/base.css            estrutura, tipografia e navegação
-css/componentes.css     botões, campos, cartões e avisos
-css/canais.css          responsividade e modos App, Web e Totem
-js/dados.js             unidades, produtos e funções de formatação
-js/regras.js            estado da aplicação e cálculos do carrinho
-js/pagamento.js         serviço de pagamento simulado
-js/telas.js             funções que montam o HTML de cada tela
-js/app.js               eventos, navegação e fluxo do pedido
-docs/                   modelagem, wireframes, plano de testes, resultados e prints
-tests/regras.test.js    testes automatizados das regras
-tests/fluxos.test.js    integração dos scripts em ambiente simulado
-tests/interface.py      roteiro executável de testes no navegador
-```
+## Tecnologias e organização
 
-## Como rodar
+Utilizei HTML, CSS e JavaScript para o desenvolvimento da interface, Google Fonts para a tipografia e LocalStorage para o armazenamento das informações do carrinho. A navegação entre as telas utiliza rotas por hash.
 
-Extraia o zip primeiro e abra o `index.html` da pasta extraída. Abrir direto de dentro do zip não funciona, porque o navegador não carrega as pastas `css` e `js`.
+Os testes de regras de negócio utilizam Node.js. Para os testes de interface, foram utilizados Python e Playwright. O código está versionado no GitHub e a aplicação publicada pelo GitHub Pages.
 
-Se preferir um servidor local: `python -m http.server 8000` e acesse `http://localhost:8000`.
-
-Para percorrer o fluxo: escolha a unidade, adicione itens, vá ao pagamento e finalize como aprovado. Depois entre em "Operação (demo)", escolha cozinha e avance até pronto, e troque para atendente para confirmar a retirada. Em "Pedidos" dá para ver cada mudança de etapa.
-
-## Regras de negócio
-
-- O carrinho é de uma unidade só. Trocar de unidade esvazia o carrinho, com confirmação.
-- O cupom SABOR10 dá 10% a partir de R$ 20,00, limitado a R$ 12,00.
-- Cem pontos valem R$ 5,00 de desconto. Cupom e pontos não se acumulam.
-- Cada R$ 1,00 do pedido vira 1 ponto, mas só quando o pedido é retirado.
-- Valores ficam em centavos no código, para evitar erro de arredondamento.
-- Comprar não exige conta.
-
-## Privacidade (LGPD)
-
-No cadastro o consentimento para usar nome e e-mail é obrigatório, e o de promoções é separado e opcional. Dá para desmarcar as promoções a qualquer momento e apagar os dados da sessão. O totem limpa tudo ao encerrar. Não use dados reais: o site avisa isso no rodapé.
-
-A interface mostra o comportamento esperado, mas isso não prova conformidade com a LGPD. Auditoria, anonimização e base legal dependem de um sistema de verdade.
+| Arquivo ou diretório | Responsabilidade |
+| --- | --- |
+| `index.html` | Estrutura principal |
+| `css/tema.css` | Cores e variáveis |
+| `css/base.css` | Tipografia e estilos gerais |
+| `css/componentes.css` | Componentes da interface |
+| `css/canais.css` | Responsividade e canais de atendimento |
+| `js/dados.js` | Produtos e unidades |
+| `js/regras.js` | Validações e cálculos |
+| `js/pagamento.js` | Serviço de pagamento simulado |
+| `js/telas.js` | Construção das telas |
+| `js/app.js` | Navegação e eventos |
+| `tests/` | Testes automatizados |
+| `docs/` | Documentação e evidências |
 
 ## Testes
 
-Para executar os testes com Node.js 18 ou superior, abra o terminal na pasta do projeto:
+A validação contempla regras de negócio, integração entre scripts, navegação, responsividade e privacidade.
+
+Para executar os testes de regras e integração, utilizar Node.js 18 ou superior:
 
 ```bash
 node --test tests/*.test.js
 ```
 
-Nesta revisão foram executados 13 testes das regras de negócio e 5 testes de integração dos scripts, todos aprovados. Os resultados estão em `docs/resultado-testes.txt` e `docs/resultado-testes-fluxos.txt`.
+Os testes de interface utilizam Playwright com Chromium. As instruções de execução estão disponíveis na documentação do projeto.
 
-Os testes de integração usam um ambiente JavaScript simulado. Eles conferem o fluxo entre as funções, mas não substituem os testes em um navegador.
+Os 13 testes de regras de negócio e os 5 testes de integração foram aprovados. As 25 verificações de interface documentadas correspondem à versão anterior e aguardam revalidação na versão publicada.
 
-A versão anterior registra 25 verificações de interface aprovadas em Chromium, com prints em `docs/evidencias/`. Essas evidências foram preservadas. Nesta revisão do HTML, CSS e JavaScript, a abertura da aplicação no Chromium foi bloqueada pelo ambiente de execução; por isso, os testes de interface não foram revalidados. Os prints anteriores não mostram necessariamente a aparência atual.
+## Dados e privacidade
 
-Para repetir as verificações no navegador, com Python instalado:
+O cadastro é opcional para realizar pedidos. A autorização para receber campanhas promocionais pode ser alterada na área da conta.
 
-```bash
-python -m pip install playwright
-python -m playwright install chromium
-python -m http.server 8000
-```
+O carrinho é vinculado à unidade selecionada e os pontos de fidelidade são creditados após a retirada do pedido. No modo Totem, o encerramento do atendimento limpa os dados da sessão.
 
-Em outro terminal, na mesma pasta, execute `python tests/interface.py`. O roteiro usa o endereço local `http://localhost:8000/index.html` e dados fictícios.
+A aplicação trabalha com dados fictícios, sem back-end ou integração financeira real. A autenticação e os perfis de operação são demonstrativos.
 
-Ainda faltam testes em celular físico, Safari, Firefox e leitor de tela.
+## Documentação
 
-## Limitações
+- [Modelagem do sistema](docs/modelagem.md)
+- [Wireframes](docs/wireframes.md)
+- [Plano de testes](docs/plano-testes.md)
+- [Resultados dos testes de regras](docs/resultado-testes.txt)
+- [Resultados dos testes de integração](docs/resultado-testes-fluxos.txt)
+- [Evidências](docs/evidencias/)
 
-Não existe servidor. Login, pontos, pedidos e pagamento são simulados e ficam só na memória do navegador. Os perfis de cozinha, atendente e gerente não têm controle de acesso de verdade. O botão "Ganhar 120 pontos de teste" na conta existe só para facilitar a demonstração. Em produção, o servidor validaria preços, identidade, permissões e a confirmação do pagamento.
+## Desenvolvimento
 
-## Publicação
+Tamires Alves dos Santos
 
-Subir todos os arquivos e pastas para um repositório público e, em Settings > Pages, escolher Deploy from a branch, branch main, pasta / (root).
-
-## Paleta
-
-Nesta versão, somente as cores foram ajustadas. A tipografia, os tamanhos, os botões e a navegação da versão anterior foram mantidos. A aparência ainda precisa ser conferida no navegador.
+Análise e Desenvolvimento de Sistemas — 2026
