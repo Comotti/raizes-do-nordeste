@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: carrinho vazio
+ok 1 - carrinho vazio
+  ---
+  duration_ms: 1.99503
+  type: 'test'
+  ...
+# Subtest: produto disponível
+ok 2 - produto disponível
+  ---
+  duration_ms: 1.776539
+  type: 'test'
+  ...
+# Subtest: produto restrito
+ok 3 - produto restrito
+  ---
+  duration_ms: 0.911129
+  type: 'test'
+  ...
+# Subtest: sazonal indisponível
+ok 4 - sazonal indisponível
+  ---
+  duration_ms: 0.553257
+  type: 'test'
+  ...
+# Subtest: quantidade e total
+ok 5 - quantidade e total
+  ---
+  duration_ms: 0.760491
+  type: 'test'
+  ...
+# Subtest: cupom válido
+ok 6 - cupom válido
+  ---
+  duration_ms: 0.644316
+  type: 'test'
+  ...
+# Subtest: cupom abaixo do mínimo
+ok 7 - cupom abaixo do mínimo
+  ---
+  duration_ms: 0.634551
+  type: 'test'
+  ...
+# Subtest: limite de desconto
+ok 8 - limite de desconto
+  ---
+  duration_ms: 0.639908
+  type: 'test'
+  ...
+# Subtest: pontos insuficientes
+ok 9 - pontos insuficientes
+  ---
+  duration_ms: 0.765498
+  type: 'test'
+  ...
+# Subtest: resgate válido
+ok 10 - resgate válido
+  ---
+  duration_ms: 1.949982
+  type: 'test'
+  ...
+# Subtest: pagamento aprovado
+ok 11 - pagamento aprovado
+  ---
+  duration_ms: 1.333488
+  type: 'test'
+  ...
+# Subtest: pagamento recusado
+ok 12 - pagamento recusado
+  ---
+  duration_ms: 0.563793
+  type: 'test'
+  ...
+# Subtest: falha do provedor
+ok 13 - falha do provedor
+  ---
+  duration_ms: 1.504238
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.849564

@@ -1,0 +1,35 @@
+REGISTRO DA VERSÃO ANTERIOR (Claude). Preservado para comparação.
+Não reexecutado com sucesso após a revisão dos nomes e comentários: o navegador retornou ERR_BLOCKED_BY_ADMINISTRATOR.
+
+Execução automatizada da interface (Playwright, Chromium headless) sobre o plano de testes manuais.
+
+T01	APROVADO	Selecionar Caruaru: cuscuz com carne de sol não aparece	Cardápio de Caruaru sem o item restrito; tapioca presente
+T02	APROVADO	Buscar produto inexistente	Nenhum produto encontrado nesta unidade. Limpe a busca ou escolha outra categori
+T03	APROVADO	Tapioca com 2 unidades: total R$ 24,00	Total R$ 24,00
+T04	APROVADO	Trocar unidade com carrinho cheio e cancelar: carrinho preservado	unidade mantida em Recife, quantidade 2
+T05	APROVADO	SABOR10 sobre R$ 24: total R$ 21,60	Total R$ 21,60
+T06	APROVADO	Cupom em pedido de R$ 12: aviso de mínimo e pagamento bloqueado	aria-disabled=true; checkout sem botão Pagar
+T07	APROVADO	Pagar com resultado aprovado: pedido criado e carrinho vazio	pedido RN-1001, badge do carrinho vazio
+T08	APROVADO	Pagamento recusado: mensagem e carrinho preservado	carrinho mantido após recusa
+T09	APROVADO	Falha técnica: mensagem e nenhum pedido novo	apenas RN-1001 existe
+T09b	APROVADO	Clique duplo em Pagar cria um único pedido	2 pedidos na sessão (1001 e 1002)
+T10	APROVADO	Cadastro sem consentimento bloqueia; só obrigatório permite criar conta	conta criada com marketing desmarcado
+T11	APROVADO	Cozinha prepara/pronto, atendente retira; 4 etapas e pontos uma vez	12 pontos creditados; gerente vê 1 retirado
+X01	APROVADO	Revogar marketing a qualquer momento (marcar e desmarcar)	preferência desmarcada
+X02	APROVADO	Excluir conta e tentar entrar: conta não encontrada	login recusado após exclusão
+X03	APROVADO	Login com e-mail inexistente mostra mensagem	mensagem exibida
+X04	APROVADO	Cadastro com e-mail inválido é recusado	Informe um e-mail no formato nome@dominio.com.
+T12-360	APROVADO	Sem rolagem horizontal em 360px (8 telas)	ok
+T12-768	APROVADO	Sem rolagem horizontal em 768px (8 telas)	ok
+T12-1280	APROVADO	Sem rolagem horizontal em 1280px (8 telas)	ok
+T12-totem	APROVADO	Entrar no totem limpa carrinho, oculta Operação; encerrar limpa tudo, sem gravar no navegador	localStorage=None
+X05	APROVADO	Adicionar item usando só o teclado (Tab e Enter)	carrinho com 1 item
+X06	APROVADO	Página funciona com armazenamento do navegador bloqueado	erros de página: []
+
+Total: 22 | Aprovados: 22 | Reprovados: 0
+
+T12-web-768	APROVADO	Sem rolagem horizontal no modo web a 768px	ok
+T12-web-1280	APROVADO	Sem rolagem horizontal no modo web a 1280px	ok
+T12-totem-1024	APROVADO	Sem rolagem horizontal no modo totem a 1024px	ok
+
+Total geral de verificações de interface: 25 | Aprovadas: 25 | Reprovadas: 0

@@ -1,0 +1,41 @@
+/* A grade parte de uma coluna e ganha espaço conforme a tela permite. */
+
+@media (min-width: 481px) {
+  .lista-produtos {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+
+  .linha-resumo,
+  .controle-quantidade {
+    flex-wrap: nowrap;
+  }
+}
+
+body.canal-mobile .container {
+  max-width: 480px;
+}
+
+body.canal-totem .container {
+  max-width: 1200px;
+}
+
+body.canal-totem {
+  font-size: 1.25rem;
+}
+
+body.canal-mobile .lista-produtos {
+  grid-template-columns: 1fr;
+}
+
+/* O totem precisa de uma área de toque maior que a do aplicativo. */
+body.canal-totem button,
+body.canal-totem .botao,
+body.canal-totem select {
+  min-height: 52px;
+  font-size: 1.1rem;
+}
+
+body.canal-mobile .linha-resumo,
+body.canal-mobile .controle-quantidade {
+  flex-wrap: wrap;
+}

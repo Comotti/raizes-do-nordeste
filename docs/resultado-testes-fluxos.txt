@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: as oito rotas montam suas telas
+ok 1 - as oito rotas montam suas telas
+  ---
+  duration_ms: 17.393302
+  type: 'test'
+  ...
+# Subtest: adicionar item, calcular cupom e montar pagamento
+ok 2 - adicionar item, calcular cupom e montar pagamento
+  ---
+  duration_ms: 3.115577
+  type: 'test'
+  ...
+# Subtest: recusa e falha não esvaziam o carrinho
+ok 3 - recusa e falha não esvaziam o carrinho
+  ---
+  duration_ms: 6.946326
+  type: 'test'
+  ...
+# Subtest: cadastro, pagamento único, preparo, retirada e pontos
+ok 4 - cadastro, pagamento único, preparo, retirada e pontos
+  ---
+  duration_ms: 3.210941
+  type: 'test'
+  ...
+# Subtest: troca para totem encerra a sessão anterior
+ok 5 - troca para totem encerra a sessão anterior
+  ---
+  duration_ms: 2.416368
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.134622

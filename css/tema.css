@@ -1,0 +1,20 @@
+/* Cores da interface. O tema claro é fixo para os três canais. */
+
+:root {
+  --fundo: #FFFFFF;
+  --texto: #302720;
+  --texto-suave: #6B5B4D;
+  --superficie: #F6F0E4;
+  --borda: #D5C4A5;
+  --destaque: #C47C35;
+  --texto-destaque: #211A14;
+  --acao: #304B3B;
+  --texto-acao: #FFFFFF;
+  --foco: #8A4F2A;
+  --erro: #B3261E;
+  --sucesso: #304B3B;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}

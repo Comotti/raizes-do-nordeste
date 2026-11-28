@@ -1,0 +1,129 @@
+/* Estrutura comum, tipografia e navegação. */
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1rem/1.5 Figtree, system-ui, sans-serif;
+}
+
+h1, h2, h3, .identidade {
+  font-family: 'Bricolage Grotesque', Georgia, serif;
+  line-height: 1.1;
+  margin: 0;
+}
+
+a {
+  color: var(--foco);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.cabecalho {
+  border-bottom: 2px solid var(--texto);
+}
+
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.identidade {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.simbolo-marca {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--destaque);
+  display: inline-block;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0;
+  border-bottom: 3px solid transparent;
+}
+
+nav a[aria-current="page"] {
+  border-color: var(--destaque);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  font-weight: 800;
+  margin: 1.2rem 0 0.4rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
+.texto-secundario {
+  color: var(--texto-suave);
+}
+
+.rodape {
+  margin-top: 2rem;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.atalho-conteudo {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  transform: translateY(-200%);
+  padding: 12px;
+  background: var(--superficie);
+  z-index: 10;
+}
+
+.atalho-conteudo:focus {
+  transform: none;
+}
+
+.rodape p {
+  margin: 0 0 6px;
+}
